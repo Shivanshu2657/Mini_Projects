@@ -1,0 +1,29 @@
+// 1. Create the main wrapper div and add your decorative class
+const containerDiv = document.createElement('div');
+containerDiv.classList.add('decorative-box');
+
+// 2. Create the input field(s)
+const textInput = document.createElement('input');
+textInput.type = 'text';
+textInput.placeholder = 'Enter a value...';
+
+// 3. Create the button
+const actionBtn = document.createElement('button');
+actionBtn.textContent = 'Submit';
+
+// 4. Create the output element
+const outputDisplay = document.createElement('p');
+outputDisplay.textContent = 'Output will appear here';
+
+// 5. Connect the button click to update the output
+actionBtn.addEventListener('click', () => {
+  outputDisplay.textContent = `You entered: ${textInput.value}`;
+});
+
+// 6. Append inputs, button, and output inside the decorative div
+containerDiv.appendChild(textInput);
+containerDiv.appendChild(actionBtn);
+containerDiv.appendChild(outputDisplay);
+
+// 7. Append the finished div to an existing element on your HTML page
+document.body.appendChild(containerDiv);
